@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0e6" />
+    <title>Tab Gardener｜收拾你爆炸的标签页</title>
+    <meta
+      name="description"
+      content="重复的、放了很久的、打开后再没看过的标签页，先替你找出来，确认后再关。"
+    />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="brand" href="#top" aria-label="Tab Gardener 首页">
+        <span class="brand-mark"><i></i><i></i></span>
+        <span>Tab Gardener</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#how">怎么判断</a>
+        <a href="#safety">会不会误关</a>
+        <button class="download-button small" data-download>下载插件</button>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> Chrome 标签页整理插件</p>
+          <h1>收拾你<br /><em>爆炸的标签页。</em></h1>
+          <p class="lead">
+            重复的、落灰的、打开后再没看过的——先替你揪出来，确认后再关。
+            不用一个个翻，也不用闭着眼全关。
+          </p>
+          <div class="hero-actions">
+            <button class="download-button" data-download>
+              <span>下载 Chrome 插件</span>
+              <b>↓</b>
+            </button>
+            <a class="quiet-link" href="#install">两分钟装好 <span>↘</span></a>
+          </div>
+          <p class="microcopy">不读网页内容，不上传浏览记录，不会偷偷关页面。</p>
+        </div>
+
+        <div class="product-stage" aria-label="Tab Gardener 产品界面示意">
+          <div class="browser-shadow"></div>
+          <div class="browser-card">
+            <div class="browser-top">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="browser-tabs">
+                <span>产品路线图</span><span>产品路线图</span><span>文档</span><span>灵感</span>
+              </div>
+              <div class="browser-overflow">+26</div>
+            </div>
+            <div class="popup">
+              <div class="popup-head">
+                <span class="brand-mark compact"><i></i><i></i></span>
+                <div><b>Tab Gardener</b><small>给浏览器腾一点呼吸的空间</small></div>
+                <span class="gear">⌘</span>
+              </div>
+              <div class="summary">
+                <div><small>当前打开</small><strong>34</strong><span>个标签页</span></div>
+                <i></i>
+                <div><small>建议整理</small><strong>11</strong><span>个候选</span></div>
+              </div>
+              <div class="search">⌕　搜索所有打开的标签页… <kbd>⌘ K</kbd></div>
+              <div class="suggestion-title">
+                <div><b>整理建议</b><small>已选择 8 个</small></div><span>全选</span>
+              </div>
+              <div class="reason-label"><i class="red"></i> 重复页面 <b>3</b></div>
+              <div class="tab-row selected">
+                <span class="check">✓</span><span class="site-icon notion">N</span>
+                <div><b>2026 产品路线图</b><small>notion.so　<em>另有相同页面</em></small></div>
+              </div>
+              <div class="reason-label second"><i class="amber"></i> 可能不再使用 <b>8</b></div>
+              <div class="tab-row">
+                <span class="check">✓</span><span class="site-icon docs">D</span>
+                <div><b>Chrome Extensions 文档</b><small>developer.chrome.com　<em>12 天未访问</em></small></div>
+              </div>
+              <button class="close-demo">关闭所选 8 个标签页</button>
+            </div>
+          </div>
+          <div class="leaf leaf-one"></div>
+          <div class="leaf leaf-two"></div>
+          <div class="leaf leaf-three"></div>
+          <div class="pruner" aria-hidden="true">
+            <i class="blade a"></i><i class="blade b"></i><i class="handle a"></i><i class="handle b"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="pain-strip">
+        <p>关少了，还是乱。</p>
+        <p>关多了，怕找不回来。</p>
+        <p class="answer">所以它只负责找，你来决定关。</p>
+      </section>
+
+      <section id="how" class="section how">
+        <div class="section-heading">
+          <p class="kicker"><span></span> 它怎么判断</p>
+          <h2>不猜你的心思。<br />只看几个靠谱的信号。</h2>
+        </div>
+        <div class="signal-grid">
+          <article>
+            <span class="number">01</span>
+            <div class="signal-visual duplicate-visual">
+              <i></i><i></i><i></i>
+            </div>
+            <h3>同一个页面，留一份就够</h3>
+            <p>忽略常见追踪参数，识别真正重复的网址。当前正在看、固定或最近使用的那一份优先保留。</p>
+          </article>
+          <article>
+            <span class="number">02</span>
+            <div class="signal-visual clock-visual">
+              <i></i><b></b>
+            </div>
+            <h3>放得够久，才进入候选</h3>
+            <p>按最近访问时间判断。1、3、7、14、30 天都能自己设，不拿“一刀切”替你做决定。</p>
+          </article>
+          <article>
+            <span class="number">03</span>
+            <div class="signal-visual untouched-visual">
+              <i></i><i></i><b></b>
+            </div>
+            <h3>打开后再没看过，也算信号</h3>
+            <p>很多页面是“先开着，等会看”，然后再也没点进去。它会把这类页面单独标出来。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="safety" class="section safety">
+        <div class="safety-card">
+          <div>
+            <p class="kicker light"><span></span> 不会自作主张</p>
+            <h2>该保护的，先保护。<br />关错的，还能回来。</h2>
+          </div>
+          <ul>
+            <li><span>01</span><div><b>当前页面不会动</b><p>你正在看的标签页，不会进入清理建议。</p></div></li>
+            <li><span>02</span><div><b>固定页和音频页默认保护</b><p>邮件、会议、音乐和视频，不会被突然打断。</p></div></li>
+            <li><span>03</span><div><b>最后一步永远由你确认</b><p>默认只列候选，不在后台静默关闭。</p></div></li>
+            <li><span>04</span><div><b>误关了，一键恢复</b><p>最近一次通过插件关闭的页面，可以整批找回。</p></div></li>
+            <li><span>05</span><div><b>爆炸了才提醒，而且不催</b><p>默认达到 10 个候选才提醒，同一提醒至少间隔 3 天。</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section search-feature">
+        <div class="search-copy">
+          <p class="kicker"><span></span> 不清理也能先找到</p>
+          <h2>三十多个标签页里，<br />不用再靠眼睛扫。</h2>
+          <p>按 <kbd>⌘ K</kbd>，输入标题或网址，直接跳到那个页面。搜索只看标签页标题和网址，不读取网页正文、输入框、邮件或聊天内容。</p>
+        </div>
+        <div class="command-box">
+          <div class="command-input">⌕　<span>产品路线图</span><kbd>⌘ K</kbd></div>
+          <div class="command-result active"><span class="site-icon notion">N</span><div><b>2026 产品路线图</b><small>notion.so/product-roadmap</small></div><em>前往 ↗</em></div>
+          <div class="command-result"><span class="site-icon figma">F</span><div><b>产品路线图视觉稿</b><small>figma.com/design/roadmap</small></div><em>前往 ↗</em></div>
+        </div>
+      </section>
+
+      <section id="install" class="section install">
+        <div class="install-card">
+          <div class="install-copy">
+            <p class="kicker light"><span></span> 现在就让浏览器松口气</p>
+            <h2>两分钟装好。<br />先从重复标签页开始。</h2>
+            <button class="download-button pale" data-download>下载 Tab Gardener <b>↓</b></button>
+            <p class="version">v0.2.0 · Chrome Manifest V3 · 本地运行</p>
+          </div>
+          <ol>
+            <li><span>1</span><p>下载并解压插件包</p></li>
+            <li><span>2</span><p>打开 <code>chrome://extensions</code></p></li>
+            <li><span>3</span><p>开启右上角「开发者模式」</p></li>
+            <li><span>4</span><p>点「加载已解压的扩展程序」，选择文件夹</p></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#top"><span class="brand-mark compact"><i></i><i></i></span><span>Tab Gardener</span></a>
+      <p>收拾爆炸的标签页，不清空你的工作现场。</p>
+      <span>Made for people with 30+ tabs open.</span>
+    </footer>
+
+    <div class="toast" id="toast">正在准备下载…</div>
+    <script src="./assets/download.js"></script>
+  </body>
+</html>

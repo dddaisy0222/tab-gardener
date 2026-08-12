@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Gardener</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span>
+          </div>
+          <div>
+            <h1>Tab Gardener</h1>
+            <p>给浏览器腾一点呼吸的空间</p>
+          </div>
+        </div>
+        <button id="settingsButton" class="icon-button" aria-label="打开设置" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .92l-.03.08H9.93l-.03-.08a1.7 1.7 0 0 0-1-.92 1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.5 15a1.7 1.7 0 0 0-.92-1L3.5 13.97V9.93l.08-.03a1.7 1.7 0 0 0 .92-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06L6.96 4.1l.06.06A1.7 1.7 0 0 0 8.9 4.5a1.7 1.7 0 0 0 1-.92l.03-.08h4.04l.03.08a1.7 1.7 0 0 0 1 .92 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 8.9a1.7 1.7 0 0 0 .92 1l.08.03v4.04l-.08.03a1.7 1.7 0 0 0-.92 1Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section id="dashboard">
+        <div class="summary">
+          <div>
+            <span class="eyebrow">当前打开</span>
+            <strong id="totalCount">—</strong>
+            <span class="unit">个标签页</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div>
+            <span class="eyebrow">建议整理</span>
+            <strong id="candidateCount">—</strong>
+            <span class="unit">个候选</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input id="tabSearch" type="search" placeholder="搜索所有打开的标签页…" autocomplete="off" />
+          <span id="searchShortcut">⌘ K</span>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-plant" aria-hidden="true">✦</div>
+          <h2>现在很整洁</h2>
+          <p>没有发现重复或长期未使用的标签页。</p>
+        </div>
+
+        <div id="results" class="hidden">
+          <div class="section-heading">
+            <div>
+              <h2>整理建议</h2>
+              <p id="selectionHint">已选择 0 个</p>
+            </div>
+            <button id="toggleAllButton" class="text-button">全选</button>
+          </div>
+
+          <div id="duplicateSection" class="candidate-section hidden">
+            <div class="section-label">
+              <span class="dot duplicate-dot"></span>
+              重复页面
+              <span id="duplicateCount" class="count-pill"></span>
+            </div>
+            <div id="duplicateList" class="tab-list"></div>
+          </div>
+
+          <div id="staleSection" class="candidate-section hidden">
+            <div class="section-label">
+              <span class="dot stale-dot"></span>
+              可能不再使用
+              <span id="staleCount" class="count-pill"></span>
+            </div>
+            <div id="staleList" class="tab-list"></div>
+          </div>
+        </div>
+
+        <div class="action-dock">
+          <button id="restoreButton" class="secondary-button hidden">恢复上次关闭</button>
+          <button id="closeButton" class="primary-button" disabled>
+            关闭所选标签页
+          </button>
+        </div>
+      </section>
+
+      <section id="settingsPanel" class="settings-panel hidden">
+        <div class="panel-heading">
+          <button id="backButton" class="back-button" aria-label="返回">←</button>
+          <div>
+            <h2>判断偏好</h2>
+            <p>这些设置只保存在你的浏览器里</p>
+          </div>
+        </div>
+
+        <label class="setting-row select-row">
+          <span>
+            <strong>多久没访问算“长期”</strong>
+            <small>插件会结合是否从未访问一起判断</small>
+          </span>
+          <select id="inactiveDays">
+            <option value="1">1 天</option>
+            <option value="3">3 天</option>
+            <option value="7">7 天</option>
+            <option value="14">14 天</option>
+            <option value="30">30 天</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>保护固定标签页</strong>
+            <small>固定的页面不会进入清理建议</small>
+          </span>
+          <input id="protectPinned" class="switch" type="checkbox" />
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>保护正在播放的页面</strong>
+            <small>音乐、会议和视频不会被打断</small>
+          </span>
+          <input id="protectAudible" class="switch" type="checkbox" />
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>标签页爆炸时提醒我</strong>
+            <small>同一提醒至少间隔 3 天，不会频繁打扰</small>
+          </span>
+          <input id="remindersEnabled" class="switch" type="checkbox" />
+        </label>
+
+        <label class="setting-row select-row">
+          <span>
+            <strong>多少个候选算“爆炸”</strong>
+            <small>达到门槛后才发送系统通知</small>
+          </span>
+          <select id="reminderThreshold">
+            <option value="5">5 个</option>
+            <option value="10">10 个</option>
+            <option value="15">15 个</option>
+            <option value="20">20 个</option>
+            <option value="30">30 个</option>
+          </select>
+        </label>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6z"/>
+          </svg>
+          <p><strong>隐私说明</strong><br />搜索只匹配标签页标题和网址。插件不读取网页正文、输入框、邮件或聊天内容，也不会上传数据。</p>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
